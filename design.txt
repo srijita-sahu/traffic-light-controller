@@ -1,0 +1,101 @@
+design:
+
+`timescale 1ns / 1ps
+
+module traffic_light_controller (
+    input  wire       clk,
+    input  wire       rst,
+    output reg  [2:0] main_lights,
+    output reg  [2:0] side_lights
+);
+
+    // 1. Parameters: States & Durations
+    parameter S_MAIN_GREEN = 2'b00;
+    parameter S_MAIN_RED   = 2'b01;
+    parameter S_SIDE_GREEN = 2'b10;
+    parameter S_SIDE_RED   = 2'b11;
+
+    parameter T_MAIN_GREEN = 10;
+    parameter T_MAIN_RED   = 3;
+    parameter T_SIDE_GREEN = 8;
+    parameter T_SIDE_RED   = 3;
+
+    reg [1:0] state;
+    reg [1:0] next_state;
+    reg [3:0] timer;
+
+    // 2. Block 1: State Register & Timer (Sequential: uses <=)
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            state <= S_MAIN_GREEN;
+            timer <= 4'd0;
+        end else begin
+            state <= next_state;
+            if (state != next_state) begin
+                timer <= 4'd0;
+            end else begin
+                timer <= timer + 4'd1;
+            end
+        end
+    end
+
+    // 3. Block 2: Next-State Logic (Combinational: uses =)
+    always @(*) begin
+        next_state = state;
+
+        case (state)
+            S_MAIN_GREEN: begin
+                if (timer == T_MAIN_GREEN - 1)
+                    next_state = S_MAIN_RED;
+            end
+
+            S_MAIN_RED: begin
+                if (timer == T_MAIN_RED - 1)
+                    next_state = S_SIDE_GREEN;
+            end
+
+            S_SIDE_GREEN: begin
+                if (timer == T_SIDE_GREEN - 1)
+                    next_state = S_SIDE_RED;
+            end
+
+            S_SIDE_RED: begin
+                if (timer == T_SIDE_RED - 1)
+                    next_state = S_MAIN_GREEN;
+            end
+
+            default: next_state = S_MAIN_GREEN;
+        endcase
+    end
+
+    // 4. Block 3: Output Logic (Moore Machine: uses =)
+    always @(*) begin
+        case (state)
+            S_MAIN_GREEN: begin
+                main_lights = 3'b001; // Green
+                side_lights = 3'b100; // Red
+            end
+
+            S_MAIN_RED: begin
+                main_lights = 3'b100; // Red
+                side_lights = 3'b001; // Green
+            end
+
+            S_SIDE_GREEN: begin
+                main_lights = 3'b100; // Red
+                side_lights = 3'b001; // Green
+            end
+
+            S_SIDE_RED: begin
+                main_lights = 3'b001; // Green (Main returns green)
+                side_lights = 3'b100; // Red
+            end
+
+            default: begin
+                main_lights = 3'b100; // Fallback Red
+                side_lights = 3'b100; // Fallback Red
+            end
+        endcase
+    end
+
+endmodule

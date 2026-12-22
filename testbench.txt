@@ -1,0 +1,50 @@
+testbench:
+
+`timescale 1ns / 1ps
+
+module tb_traffic_light_controller;
+
+    reg clk;
+    reg rst;
+    wire [2:0] main_lights;
+    wire [2:0] side_lights;
+
+    // Instantiate DUT
+    traffic_light_controller uut (
+        .clk(clk),
+        .rst(rst),
+        .main_lights(main_lights),
+        .side_lights(side_lights)
+    );
+
+    // Clock Generation: 10ns cycle time
+    always begin
+        #5 clk = ~clk;
+    end
+
+    // Extract nets for simple monitoring
+    wire [1:0] cur_state = uut.state;
+    wire [3:0] cur_timer = uut.timer;
+
+    initial begin
+        $monitor("Time=%0dns | State=%b | Main_Lights=%b | Side_Lights=%b | Timer=%0d", 
+                 $time, cur_state, main_lights, side_lights, cur_timer);
+    end
+
+    initial begin
+        $dumpfile("dump.vcd");
+        $dumpvars(0, tb_traffic_light_controller);
+
+        clk = 0;
+        rst = 1;
+        #20;
+        rst = 0; // Release reset
+
+        // Run for 300ns to see one full cycle (24 clock cycles total)
+        #300;
+
+        $display("Simulation completed successfully.");
+        $finish;
+    end
+
+endmodule
