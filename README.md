@@ -26,9 +26,9 @@ This controller manages traffic flow across a **Main Road** and a **Side Road**,
 | State | Main Light (R / Y / G) | Side Light (R / Y / G) | `ped_walk` | Duration |
 | :--- | :---: | :---: | :---: | :---: |
 | **`S_MAIN_GREEN`** *(Reset)* | `0 / 0 / 1` (Green) | `1 / 0 / 0` (Red) | `0` | 10 cycles |
-| **`S_MAIN_YELLOW`** | `0 / 1 / 0` (Yellow) | `1 / 0 / 0` (Red) | `0` | 2 cycles |
-| **`S_SIDE_GREEN`** | `1 / 0 / 0` (Red) | `0 / 0 / 1` (Green) | `0` | 10 cycles |
-| **`S_SIDE_YELLOW`** | `1 / 0 / 0` (Red) | `0 / 1 / 0` (Yellow) | `0` | 2 cycles |
+| **`S_MAIN_YELLOW`** | `0 / 1 / 0` (Yellow) | `1 / 0 / 0` (Red) | `0` | 3 cycles |
+| **`S_SIDE_GREEN`** | `1 / 0 / 0` (Red) | `0 / 0 / 1` (Green) | `0` | 8 cycles |
+| **`S_SIDE_YELLOW`** | `1 / 0 / 0` (Red) | `0 / 1 / 0` (Yellow) | `0` | 3 cycles |
 | **`S_PED_WALK`** | `1 / 0 / 0` (Red) | `1 / 0 / 0` (Red) | `1` | 6 cycles |
 
 ---
