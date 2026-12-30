@@ -15,9 +15,7 @@ This controller manages traffic flow across a **Main Road** and a **Side Road**,
 
 ## FSM State Diagram
 
-![State Diagram](./state_diagram.png)
-
-*(Replace `./state_diagram.png` with the actual filename/path of your diagram image in the repository.)*
+<img width="1344" height="756" alt="state diagram" src="https://github.com/user-attachments/assets/172d8e6b-000e-4d9a-a7e6-e13988bf1c85" />
 
 ---
 
