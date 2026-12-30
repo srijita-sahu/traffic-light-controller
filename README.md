@@ -51,3 +51,29 @@ To handle an asynchronous button press safely and reliably:
 ├── state_diagram.png  # FSM state transition diagram
 ├── waveform.png       # EPWave full-cycle simulation screenshot
 └── README.md          # Project documentation
+
+## Resource Utilization
+
+=== traffic_light_controller ===
+
+   Number of wires:                 38
+   Number of wire bits:             53
+   Number of public wires:          17
+   Number of public wire bits:      22
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 35
+     $add                            1
+     $adff                           4
+     $adffe                          2
+     $and                            1
+     $eq                             5
+     $logic_and                      1
+     $logic_not                      1
+     $mux                           12
+     $ne                             3
+     $not                            1
+     $pmux                           2
+     $reduce_and                     1
+     $reduce_bool                    1
